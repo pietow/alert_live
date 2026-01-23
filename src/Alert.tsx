@@ -1,5 +1,65 @@
 import { useState, type ReactNode } from "react";
+import crossIcon from "./assets/cross.svg";
+import infoIcon from "./assets/info.svg";
+import warningIcon from "./assets/warning.svg";
+import styled from "styled-components";
 
+const Container = styled.div<{ type: string }>`
+  display: inline-flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 1em;
+  border-radius: 4px;
+  border: 1px solid transparent;
+
+  ${(prop) => 
+    prop.type === 'warning' && 
+    `
+    color: #e7650f;
+    background-color: #f3e8da;
+    `
+  }
+
+    ${(prop) => 
+    prop.type === 'information' && 
+    `
+    color: #118da0;
+    background-color: #dcf1f3;
+    `
+  }
+`
+
+const Header = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.1em;
+  img {
+    width: 22px;
+  }
+`
+
+const HeaderText = styled.span`
+  font-weight: bold;
+`
+
+const CloseButton = styled.button`
+  margin-left: auto;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  height: 24px;
+  width: 24px;
+  padding: 0;
+  cursor: pointer;
+`
+
+const Content = styled.div`
+  margin: 0 1.2em 0 1.85em;
+  color: #000;
+`
 
 type Props = {
   type?: string;
@@ -27,25 +87,20 @@ export function Alert({
     }
   }
   return (
-    <div className={`inline-flex felx-col text-left p-3 rounded-md border border-transparent ${type === "warning" ?"text-amber-900" : "text-teal-900"}`}>
-      <div className="mb-1 flex items-center">
-        <span className="w-7"
-          role="img"
-          aria-label={type === "warning" ? "Warning" : "Information"}
-        >
-          {type === "warning" ? "⚠" : "ℹ️"}
-        </span>
-        <span className="font-bold">{heading}</span>
+    <Container type={type}>
+      <Header>
+        <img
+          src={type === 'warning' ? warningIcon : infoIcon}
+          alt={type === 'warning' ? 'Warning' : 'Information'}
+        />
+        <HeaderText>{heading}</HeaderText>
         {closable && (
-          <button className="ml-auto flex h-6 w-6 cursor-pointer items-center justify-center border-none bg-transparent p-0" aria-label="Close" onClick={handleCloseClick}>
-            <span role="img" aria-label="Close">
-              ❌
-            </span>
-          </button>
+          <CloseButton aria-label="Close" onClick={handleCloseClick}>
+            <img src={crossIcon} alt="Close" />
+          </CloseButton>
         )}
-      </div>
-      <div className="ml-7 pr-5 text-black">{children}</div>
-    </div>
-  );
+      </Header>
+      <Content>{children}</Content>
+    </Container>
+  )
 }
-
